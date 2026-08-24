@@ -1,39 +1,7 @@
 """SGD on explicit parameter arrays. No momentum, no autograd.
 
-What problem is being solved?
-    Take a list of parameters and a matching list of gradients and apply
-    w <- w - lr * (g + weight_decay * w).
-
-What assumptions are required?
-    Gradients are already the derivatives of the scalar being minimised,
-    including any batch averaging. The optional L2 term is coupled into the
-    gradient (the classical SGD-with-weight-decay form), not AdamW-style
-    decoupling.
-
-Why was this method chosen?
-    It is the update written in textbooks next to backpropagation. Matching
-    ``torch.optim.SGD`` with momentum=0 is then a one-line check.
-
-What alternative method could have been used?
-    Momentum, Nesterov, Adam, L-BFGS.
-
-What can go wrong?
-    Coupled L2 is not the same object as decoupled weight decay once the
-    optimiser is adaptive. A learning rate that is large relative to the
-    curvature diverges.
-
-How is correctness independently checked?
-    A linearly separable toy set: mean softmax CE decreases after several
-    steps. A quadratic with a known gradient matches a hand-written step.
-
-What can legitimately be concluded?
-    This update is steepest descent on the current minibatch objective,
-    plus optional coupled L2.
-
-What cannot be concluded?
-    That SGD finds a global minimiser, or that training loss decrease
-    implies a small generalisation gap.
-"""
+Take a list of parameters and a matching list of gradients and apply w <- w - lr * (g +
+weight_decay * w)."""
 
 from __future__ import annotations
 

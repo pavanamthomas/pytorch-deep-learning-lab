@@ -1,39 +1,7 @@
 """Weight-initialisation schemes for the NumPy affine layers.
 
-What problem is being solved?
-    Draw W so that hidden activations neither collapse to a constant nor
-    explode at the start of training.
-
-What assumptions are required?
-    Units in a layer are iid at initialisation. Fan-in and fan-out are the
-    dimensions of that affine map. Biases are zero unless a caller overrides.
-
-Why was this method chosen?
-    Zero and large Gaussian draws are the designed failures. Xavier/Glorot
-    matches the tanh variance calculation. He matches the ReLU calculation
-    (half of the mass is clipped).
-
-What alternative method could have been used?
-    Orthogonal initialisation; layer-wise sequential initialisation;
-    PyTorch default (Kaiming uniform for ``nn.Linear``).
-
-What can go wrong?
-    Xavier on ReLU under-disperses. He on sigmoid still saturates if the
-    pre-activation mean is not near 0. Zero init creates a permutation
-    symmetry that SGD on a fully connected net does not break.
-
-How is correctness independently checked?
-    Experiments measure hidden-unit equality under zero init, saturation
-    under large init, and activation variance under Xavier/He on a fixed DGP.
-
-What can legitimately be concluded?
-    On the synthetic MLPs in this laboratory, these schemes produce the
-    qualitative behaviours documented in ``docs/initialization.md``.
-
-What cannot be concluded?
-    That a scheme is optimal for a given architecture, or that initialisation
-    alone determines whether training succeeds.
-"""
+Draw W so that hidden activations neither collapse to a constant nor explode at the
+start of training."""
 
 from __future__ import annotations
 

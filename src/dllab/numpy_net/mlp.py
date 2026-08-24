@@ -1,40 +1,8 @@
 """Multilayer perceptron with manual reverse-mode backpropagation.
 
-What problem is being solved?
-    Compose affine maps and elementwise activations into a function
-    R^{N x D} -> R^{N x C} whose derivatives with respect to every weight
-    can be computed by the chain rule, with no autograd tape.
-
-What assumptions are required?
-    Hidden layers share one activation. The last layer is linear (logits
-    or a regression head). Mini-batches are iid draws from whatever DGP
-    the caller supplies. Parameters use the NumPy layout (in, out).
-
-Why was this method chosen?
-    A fully connected stack is the smallest architecture in which vanishing
-    gradients, dead ReLU, and initialisation symmetry are already visible.
-
-What alternative method could have been used?
-    A single affine model; a convolution; a PyTorch ``nn.Module`` from the
-    start.
-
-What can go wrong?
-    Zero init; saturation; exploding products of Jacobians; label leakage
-    if the same rows are used for selection and evaluation (that is a data
-    issue, not an MLP issue).
-
-How is correctness independently checked?
-    Closed-form affine+ReLU+MSE gradients; finite differences on a smooth
-    network; agreement with a PyTorch MLP given identical weights and batch.
-
-What can legitimately be concluded?
-    Forward values and reverse-mode gradients of this architecture match
-    the algebra in ``docs/backpropagation.md`` on the tests in ``tests/``.
-
-What cannot be concluded?
-    That the MLP is a consistent estimator of a population risk, or that
-    a decision boundary on two-moons transfers to any other DGP.
-"""
+Compose affine maps and elementwise activations into a function R^{N x D} -> R^{N x C}
+whose derivatives with respect to every weight can be computed by the chain rule, with
+no autograd tape."""
 
 from __future__ import annotations
 

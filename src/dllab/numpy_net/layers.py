@@ -1,42 +1,9 @@
 """Affine layers, dropout, and a 1-D convolution written as explicit maps.
 
-What problem is being solved?
-    Represent the linear pieces of a network so that forward values and
-    reverse-mode gradients can be computed by hand, without autograd.
+Represent the linear pieces of a network so that forward values and reverse-mode
+gradients can be computed by hand, without autograd.
 
-What assumptions are required?
-    Affine: ``y = x @ W + b`` with ``W`` of shape ``(in_features, out_features)``.
-    That is the NumPy layout. PyTorch ``nn.Linear`` stores ``weight`` as
-    ``(out_features, in_features)``; comparison code transposes.
-    Conv1d: valid (no padding) correlation along the last axis.
-    Dropout: inverted dropout, mask drawn only in training.
-
-Why was this method chosen?
-    An explicit affine map makes dW = x.T @ dy visible. An explicit conv
-    makes weight sharing visible: one kernel coefficient receives a sum of
-    local contributions.
-
-What alternative method could have been used?
-    Einstein-summation kernels; im2col; storing weights already transposed
-    to match PyTorch.
-
-What can go wrong?
-    Mixing (in, out) with (out, in) silently transposes the model.
-    Dropout without inverted scaling changes the expected activation at
-    evaluation. Valid convolution shortens the sequence; shapes then fail.
-
-How is correctness independently checked?
-    Affine gradients against a closed-form affine+ReLU+MSE test.
-    Conv forward against the equivalent banded Toeplitz matrix.
-    NumPy vs PyTorch on a shared initialisation.
-
-What can legitimately be concluded?
-    These maps and their reverse-mode formulae are implemented as stated.
-
-What cannot be concluded?
-    That a convolution is the right inductive bias for an empirical series,
-    or that dropout is a calibrated Bayesian approximation.
-"""
+Affine gradients against a closed-form affine+ReLU+MSE test."""
 
 from __future__ import annotations
 

@@ -1,39 +1,9 @@
 """Seed helpers for Python, NumPy, and PyTorch, and a CPU determinism check.
 
-What problem is being solved?
-    Make a tiny CPU forward pass repeatable given a documented seed, and
-    state what that does *not* buy on a GPU.
+Make a tiny CPU forward pass repeatable given a documented seed, and state what that
+does *not* buy on a GPU.
 
-What assumptions are required?
-    CPU PyTorch with default float32 matmuls is treated as deterministic
-    for the tiny graphs in this laboratory. CUDA kernels, cuDNN autotune,
-    and some reduction orders are not.
-
-Why was this method chosen?
-    A single helper beats three ad hoc ``manual_seed`` calls. The GPU
-    caveat belongs in documentation next to the helper, not in a flag
-    that silently pretends CUDA is deterministic.
-
-What alternative method could have been used?
-    ``torch.use_deterministic_algorithms(True)`` plus
-    ``CUBLAS_WORKSPACE_CONFIG``; a context manager that also seeds
-    DataLoader workers.
-
-What can go wrong?
-    Seeding NumPy's global ``np.random`` but using a ``Generator`` created
-    earlier; DataLoader workers with ``num_workers>0`` drawing from
-    distinct RNGs; claiming bit-identical GPU training.
-
-How is correctness independently checked?
-    Two successive ``seed_everything(2026)`` CPU forwards of a tiny MLP
-    match. A second seed produces a different tensor.
-
-What can legitimately be concluded?
-    On CPU, this helper repeats the laboratory's tiny graphs.
-
-What cannot be concluded?
-    That a CUDA training run is reproducible, even with the same seed.
-"""
+Two successive ``seed_everything(2026)`` CPU forwards of a tiny MLP match."""
 
 from __future__ import annotations
 

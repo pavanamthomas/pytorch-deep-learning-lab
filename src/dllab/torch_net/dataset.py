@@ -1,37 +1,10 @@
 """Array Dataset and an index split that cannot leak by construction.
 
-What problem is being solved?
-    Feed NumPy arrays through ``DataLoader`` and produce train/test index
-    sets that are disjoint.
+Feed NumPy arrays through ``DataLoader`` and produce train/test index sets that are
+disjoint.
 
-What assumptions are required?
-    Rows are iid given the DGP. The split is a random partition of indices,
-    not a time-series cut and not a grouped cut.
-
-Why was this method chosen?
-    Leakage is a data-handling failure, not an optimiser failure. Making
-    the split return two arrays of indices makes the disjointness test a
-    one-liner.
-
-What alternative method could have been used?
-    sklearn ``train_test_split``; hashing identifiers; a chronological split.
-
-What can go wrong?
-    Shuffling after splitting and accidentally concatenating; fitting a
-    scaler on train+test; using ``shuffle=True`` on a time-ordered DGP
-    (this laboratory does not ship one).
-
-How is correctness independently checked?
-    ``tests/test_no_leakage.py`` asserts empty intersection and a partition
-    of ``{0, ..., n-1}``.
-
-What can legitimately be concluded?
-    The helper's train indices do not meet its test indices.
-
-What cannot be concluded?
-    That a caller who bypasses the helper has no leakage, or that random
-    splitting is valid for dependent data.
-"""
+``tests/test_no_leakage.py`` asserts empty intersection and a partition of ``{0, ...,
+n-1}``."""
 
 from __future__ import annotations
 

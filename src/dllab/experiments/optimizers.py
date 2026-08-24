@@ -1,42 +1,7 @@
 """SGD, momentum, Adam, and AdamW on a 2-D quadratic, plus coupled vs decoupled decay.
 
-What problem is being solved?
-    Compare first-order methods on a known convex quadratic, then show that
-    Adam with L2 in the gradient is not the same update as AdamW.
-
-What assumptions are required?
-    The quadratic is f(w) = 0.5 (w1^2 / a + a w2^2) with a > 1 (ill-conditioned).
-    Weight-decay comparisons use the same numerical coefficient λ on that
-    quadratic plus an explicit L2 term or a decoupled decay.
-
-Why was this method chosen?
-    A two-parameter objective can be plotted. The curvature mismatch is
-    large enough that momentum and Adam leave a visible trace relative to
-    SGD, without requiring a deep net.
-
-What alternative method could have been used?
-    A Rosenbrock banana; a tiny MLP; a closed-form Newton step as the
-    comparator.
-
-What can go wrong?
-    Reading a faster drop in f as a general ranking of optimisers.
-    Equating Adam's ``weight_decay`` argument in older APIs with AdamW.
-
-How is correctness independently checked?
-    The gradient of the quadratic is written in closed form. After one
-    SGD step, the parameter matches w - lr * grad. Adam vs AdamW parameter
-    trajectories differ once λ > 0 and the two coordinates have unequal
-    gradient scales.
-
-What can legitimately be concluded?
-    On this quadratic, the four methods produce the recorded paths.
-    Coupled L2 inside Adam scales the decay by the adaptive denominator;
-    AdamW does not.
-
-What cannot be concluded?
-    That AdamW is uniformly preferable, or that these paths describe
-    ImageNet training.
-"""
+Compare first-order methods on a known convex quadratic, then show that Adam with L2 in
+the gradient is not the same update as AdamW."""
 
 from __future__ import annotations
 

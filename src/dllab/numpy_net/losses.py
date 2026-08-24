@@ -1,43 +1,7 @@
 """Mean squared error and softmax cross-entropy, with reverse-mode gradients.
 
-What problem is being solved?
-    Turn a network output into a scalar training objective, and return
-    dL/d(output) so that affine layers can continue backpropagation.
-
-What assumptions are required?
-    MSE compares arrays of equal shape. Softmax cross-entropy takes integer
-    class labels in ``{0, ..., C-1}``. Reduction is a mean over the batch
-    (and, for MSE, over all remaining elements), matching PyTorch defaults.
-
-Why was this method chosen?
-    These two losses cover regression and multiclass classification on the
-    synthetic DGPs in this laboratory. Softmax is fused with cross-entropy
-    so the Jacobian is (p - y)/N rather than a separately differentiated
-    softmax.
-
-What alternative method could have been used?
-    Sum reduction; sparse vs dense labels; sigmoid binary cross-entropy;
-    a temperature in the softmax.
-
-What can go wrong?
-    Naive ``exp`` without a max-shift overflows. Ill-scaled logits make
-    probabilities underflow to 0/1, so finite-difference checks become
-    uninformative. Class imbalance makes unweighted CE a majority-class fit.
-
-How is correctness independently checked?
-    MSE gradient matches 2(yhat-y)/N. Softmax-CE gradient matches
-    (softmax(z) - onehot)/N. Both are compared to finite differences on
-    a tiny well-scaled example.
-
-What can legitimately be concluded?
-    The implemented gradients are the derivatives of the implemented scalars,
-    under the stated reduction.
-
-What cannot be concluded?
-    That a low training loss is a good predictor of out-of-sample risk, or
-    that cross-entropy is a proper scoring rule demonstration beyond the
-    algebra used here.
-"""
+Turn a network output into a scalar training objective, and return dL/d(output) so that
+affine layers can continue backpropagation."""
 
 from __future__ import annotations
 

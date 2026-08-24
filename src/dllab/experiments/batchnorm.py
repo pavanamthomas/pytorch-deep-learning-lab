@@ -1,37 +1,9 @@
 """BatchNorm train versus eval: batch statistics versus running statistics.
 
-What problem is being solved?
-    Make the train/eval discrepancy of BatchNorm visible on a small batch.
+Make the train/eval discrepancy of BatchNorm visible on a small batch.
 
-What assumptions are required?
-    ``nn.BatchNorm1d`` in training uses the current batch mean and the
-    *biased* batch variance, and updates running estimates with momentum.
-    In eval it uses those running estimates. The running variance uses an
-    unbiased update. That is PyTorch's contract, not a universal definition.
-
-Why was this method chosen?
-    A batch of size 4 after a few noisy updates makes running mean and
-    batch mean disagree. That disagreement is the object of interest.
-
-What alternative method could have been used?
-    LayerNorm (no running stats); GroupNorm; disabling
-    ``track_running_stats``.
-
-What can go wrong?
-    Evaluating in train mode on a tiny batch; deploying a model that was
-    never switched to eval; interpreting the discrepancy as a bug.
-
-How is correctness independently checked?
-    ``tests/test_batchnorm.py`` asserts that after training, the same
-    small batch yields different outputs in train and eval modes.
-
-What can legitimately be concluded?
-    On this batch, train-mode output is not eval-mode output.
-
-What cannot be concluded?
-    That BatchNorm is required for the two-moons MLP, or that running
-    statistics have converged to a population moment.
-"""
+``tests/test_batchnorm.py`` asserts that after training, the same small batch yields
+different outputs in train and eval modes."""
 
 from __future__ import annotations
 

@@ -1,45 +1,8 @@
 """Finite-difference gradient checks against analytic reverse-mode derivatives.
 
-What problem is being solved?
-    Independently estimate dL/dθ by probing the scalar L, then compare that
-    estimate to the analytic gradient. The same tool shows that the probe
-    itself fails when ε is too large (truncation) or too small (cancellation).
-
-What assumptions are required?
-    L is a differentiable function of a real array, at least twice, in a
-    neighbourhood of the point being checked. Central differences use
-    L(θ+ε e_i) and L(θ-ε e_i). ReLU at 0 is not differentiable.
-
-Why was this method chosen?
-    Central differences have truncation error O(ε²) from the Taylor remainder
-    and cancellation error O(ε_mach / ε) from subtracting nearly equal
-    floats. A sweep in ε makes that trade-off visible.
-
-What alternative method could have been used?
-    Forward differences (O(ε) truncation); complex-step derivatives
-    (excellent for holomorphic real-on-real functions); autograd as the
-    only check.
-
-What can go wrong?
-    Too-large ε: the O(ε²) remainder dominates. Too-small ε: θ+ε and θ
-    are not distinct in floating point, or L(θ+ε)-L(θ-ε) loses all digits.
-    At a kink, the finite-difference quotient converges to a number that
-    need not equal the autograd convention.
-
-How is correctness independently checked?
-    On a smooth affine+tanh+MSE map, relative error is small at ε ≈ 1e-5
-    or 1e-6 in float64, and larger at both ends of the sweep. ReLU at 0
-    is a designed disagreement.
-
-What can legitimately be concluded?
-    Agreement at a good ε is evidence that the analytic gradient matches
-    the scalar actually computed. Disagreement at extreme ε is a property
-    of floating-point calculus, not necessarily a bug in the backward pass.
-
-What cannot be concluded?
-    That a network is correctly implemented for every input, or that
-    autograd is exact in float32 on an ill-scaled softmax.
-"""
+Independently estimate dL/dθ by probing the scalar L, then compare that estimate to the
+analytic gradient. The same tool shows that the probe itself fails when ε is too large
+(truncation) or too small (cancellation)."""
 
 from __future__ import annotations
 

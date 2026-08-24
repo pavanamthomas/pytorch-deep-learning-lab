@@ -1,36 +1,10 @@
 """Elementwise activations and their local derivatives.
 
-What problem is being solved?
-    Map a pre-activation to a hidden representation, and return the Jacobian
-    diagonal needed for reverse-mode backpropagation.
+Map a pre-activation to a hidden representation, and return the Jacobian diagonal needed
+for reverse-mode backpropagation.
 
-What assumptions are required?
-    Inputs are real arrays. ReLU is treated as having derivative 0 at 0,
-    matching the conventional autograd choice, not the full subdifferential.
-
-Why was this method chosen?
-    Closed-form local derivatives make the chain rule visible. GELU uses the
-    erf definition so that a NumPy forward pass can match ``torch.nn.GELU``.
-
-What alternative method could have been used?
-    Automatic differentiation; a piecewise-linear approximation to GELU;
-    leaving the subgradient of ReLU at 0 unspecified.
-
-What can go wrong?
-    Sigmoid and tanh saturate: local derivatives vanish. ReLU can die.
-    Finite differences at the ReLU kink do not recover the autograd value.
-
-How is correctness independently checked?
-    Tests compare analytic derivatives to central differences away from kinks,
-    and compare affine+ReLU+MSE gradients to a closed form written in the test.
-
-What can legitimately be concluded?
-    The local derivative formulae used in this laboratory are the ones
-    implemented here, at points of differentiability.
-
-What cannot be concluded?
-    That a particular activation is appropriate for an empirical task.
-"""
+Tests compare analytic derivatives to central differences away from kinks, and compare
+affine+ReLU+MSE gradients to a closed form written in the test."""
 
 from __future__ import annotations
 
