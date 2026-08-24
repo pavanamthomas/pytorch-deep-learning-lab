@@ -1,13 +1,10 @@
-# Working on this laboratory
+# Contributing to the PyTorch lab
 
-This is a personal research repository. The useful unit of work is a
-limitation, a failed specification, or a tighter check.
+Useful work is a derivative identity that fails at a kink, a BatchNorm train/eval mismatch, or a finite-difference ε that actually shows the U-shape.
 
-1. Open or update a GitHub issue. Name the estimand, the DGP, and the mismatch.
-2. If the claim is numerical, add a test that fails on `main` before the change and passes after.
-3. Keep commits narrow. Do not bundle formatting with a scientific change.
-4. Comment invariants and failure risks, not obvious syntax.
+1. Open an issue naming the map, the check (hand, central difference, autograd), and the mismatch.
+2. Add a failing test before a numerical change.
+3. Keep commits to one identity or one designed pathology.
+4. Comment kinks, saturation, and eval-mode behaviour, not obvious tensor shapes.
 
-Recorded failures: `docs/failures_and_corrections.md`.  
-Queue and bounds: `ROADMAP.md` and GitHub Issues.  
-Checks: `python -m pytest` and `.github/workflows/ci.yml`.
+See `AUTOGRAD_VS_FINITE_DIFFERENCES.md`, `docs/failures_and_corrections.md`, `ROADMAP.md`, and `.github/workflows/ci.yml`.

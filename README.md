@@ -2,19 +2,17 @@
 
 [![CI](https://github.com/pavanamthomas/pytorch-deep-learning-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/pavanamthomas/pytorch-deep-learning-lab/actions)
 
-Neural-network mathematics, a transparent NumPy multilayer perceptron,
-and PyTorch autograd checks on synthetic data-generating processes.
+Hand-written affine maps, activations, losses, and SGD, checked against
+finite differences and against PyTorch autograd on synthetic maps.
 
-This repository is a laboratory. It implements affine maps, activations,
-losses, and SGD by hand, checks those derivatives against finite
-differences and against autograd, and records designed failures
-(saturation, dead ReLU, vanishing and exploding gradients, BatchNorm
-train/eval mismatch, unweighted CE on a rare class). It does not wrap
-pretrained models and it does not report a leaderboard.
+Designed failures stay in the tree: saturation, dead ReLU, vanishing and
+exploding gradients, BatchNorm train/eval mismatch, unweighted cross-entropy
+on a rare class. There is no pretrained-model wrapper and no leaderboard.
 
-Author: Dr. Pavanam Thomas ([GitHub](https://github.com/pavanamthomas), thomaspavanam@gmail.com).
+Dr. Pavanam Thomas · [pavanamthomas](https://github.com/pavanamthomas) · thomaspavanam@gmail.com
 
-The laboratory checks derivatives, not pretrained-model calling. Agreement on one MLP does not audit every PyTorch operator.
+Agreement on one MLP does not audit every PyTorch operator. At a ReLU kink
+the hand derivative and a central difference are allowed to disagree.
 
 ## Numerical checks
 
@@ -95,7 +93,7 @@ CI installs CPU PyTorch, installs the package, runs `pytest`, and runs
 - No result here is a causal finding, a production latency number, or a pretrained-model benchmark.
 - GPU bitwise reproducibility is not claimed. CI is CPU. See [`docs/reproducibility.md`](docs/reproducibility.md).
 
-Related laboratories: [statistical-reasoning-validation](https://github.com/pavanamthomas/statistical-reasoning-validation), [econometrics-causal-inference-lab](https://github.com/pavanamthomas/econometrics-causal-inference-lab).
+Coverage and SE arguments that this derivative work relies on: [statistical-reasoning-validation](https://github.com/pavanamthomas/statistical-reasoning-validation). Identification language that must not be borrowed from a gradient identity: [econometrics-causal-inference-lab](https://github.com/pavanamthomas/econometrics-causal-inference-lab).
 
 ## Remaining derivative-check bounds
 

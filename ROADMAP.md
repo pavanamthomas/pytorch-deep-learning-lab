@@ -1,6 +1,6 @@
 # Roadmap
 
-Current as of August 2026.
+Operator and GPU limits remaining after the checkpoint-reload and pathology tests (August 2026).
 
 ## In scope now
 

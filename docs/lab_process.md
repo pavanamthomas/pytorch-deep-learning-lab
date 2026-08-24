@@ -1,20 +1,7 @@
-# Laboratory process
+# How this lab records work
 
-Work is recorded in this order:
+Derivative claims here are claims about a stated map and a stated check. Write whether disagreement is analytical (ReLU subgradient), numerical (ε too large or too small), or an implementation bug before changing code.
 
-1. A failure, limitation, or numerical identity question is written down
-   (GitHub issue and, when it is part of the teaching design,
-   `docs/failures_and_corrections.md`).
-2. If the claim is numerical, a test is added that would fail if the
-   claim were reversed.
-3. Code or documentation changes in a commit that states the reason, not
-   the file list.
-4. CI on `main` must pass. Passing CI means the laboratory still runs
-   under the documented commands. It is not evidence about an
-   observational study or a production model.
+If the claim is numerical, add a test that would fail if `model.eval()` were ignored for BatchNorm, or if a trained `state_dict` failed to reload. CI on `main` means pytest still passes on the synthetic maps. It is not a pretrained-model audit and not a production trainer.
 
-The public queue is GitHub Issues. The bound on that queue is `ROADMAP.md`.
-
-Do not treat a green badge as a correction. A correction is a change in
-estimator, specification, or interpretation, locked by a test or by an
-explicit limitation statement.
+Issues are the public queue. `ROADMAP.md` is the bound. A green badge is not agreement on every PyTorch operator.

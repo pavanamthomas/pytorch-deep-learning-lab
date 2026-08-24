@@ -1,14 +1,14 @@
 ---
-name: Limitation
-about: Record a bound on what this laboratory identifies or computes
-title: "[limitation] "
+name: Derivative bound
+about: An operator or pretrained-model claim this lab does not audit
+title: "[bound] "
 labels: ["limitation"]
 ---
 
-## What is limited
+## Map or operator that is out of reach
 
-## Why this is a bound rather than a bug
+## Analytical kink vs numerical ε vs implementation bug
 
-## What would be required to go further
+## Check that already shows the bound
 
-## Related tests or notes
+## What autograd agreement on one MLP does not license

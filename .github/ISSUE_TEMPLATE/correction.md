@@ -1,14 +1,14 @@
 ---
-name: Correction
-about: A documented failure and the correction that follows from it
+name: Gradient correction
+about: A disagreement that was blamed on the wrong source
 title: "[correction] "
 labels: ["correction"]
 ---
 
-## What failed
+## What disagreed (hand, central difference, autograd)
 
-## Diagnostic or counterexample
+## Diagnostic (ε U-shape, subgradient, `model.eval()`)
 
-## Correction (estimator, specification, or interpretation)
+## Correction of interpretation
 
-## What remains unknown
+## What remains untested among PyTorch operators
