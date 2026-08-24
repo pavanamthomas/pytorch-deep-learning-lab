@@ -1,1 +1,5 @@
 blank_issues_enabled: true
+contact_links:
+  - name: Derivative-check bounds
+    url: https://github.com/pavanamthomas/pytorch-deep-learning-lab/blob/main/ROADMAP.md
+    about: Operators, GPU bitwise claims, and kinks already out of the MLP stack.

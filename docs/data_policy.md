@@ -1,7 +1,6 @@
 # Data policy
 
-This repository is a neural-network laboratory. It does not ship
-observational microdata, pretrained weights, or proprietary files.
+No pretrained checkpoints from the internet. Arrays are synthetic maps in `dllab.data.synthetic` so derivatives can be checked against a known function.
 
 ## What is used
 
@@ -22,10 +21,7 @@ a real population, a published empirical study, or a deployed model.
 
 ## Regeneration
 
-Figures and tables under `outputs/` are disposable. They are written by
-`python scripts/run_all.py` and are ignored by git except for `.gitkeep`
-placeholders. A clean clone plus the commands in the README regenerates
-them.
+Gradient-check figures under `outputs/` are rebuilt from `scripts/run_all.py` and should not be cited as model cards.
 
 ## Third-party code
 
